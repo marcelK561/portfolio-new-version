@@ -1,0 +1,20 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/marcelK561/portfolio-new-version#readme",
+  "bugs": {
+    "url": "https://github.com/marcelK561/portfolio-new-version/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcelK561/portfolio-new-version.git"
+  },
+  "license": "ISC",
+  "author": "marcelk",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
