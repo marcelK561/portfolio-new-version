@@ -25,9 +25,9 @@ app.get('/apropos', (req, res) => {
 app.get('/contact', (req, res) => {
   res.status(200).render('contact');
 });
-app.get('/projets', (req, res) => {
-  res.status(200).render('projets');
-});
+//app.get('/projets', (req, res) => {
+  //res.status(200).render('projets');
+//});
 
 // 404
 app.use((req, res) => {
