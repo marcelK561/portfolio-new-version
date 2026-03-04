@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accueil – Portfolio</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <style>
+    /* ── HERO ── */
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      width: 100%;
+    }
+
+    .hero-text { flex: 1; max-width: 560px; }
+
+    .hero-greeting {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 span { color: var(--accent); }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Photo */
+    .hero-photo {
+      flex: 0 0 340px;
+      height: 400px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .hero-photo::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), transparent 60%);
+      z-index: 1;
+    }
+
+    .hero-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      background: var(--surface2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .photo-placeholder svg { opacity: 0.4; }
+
+    /* Responsive */
+    @media (max-width: 650px) {
+      .hero-photo { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <%- include('composant/nav') %>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-greeting">Bonjour, je suis</p>
+        <h1>Marcel KAMDEM<br/><span>Développeur Web</span></h1>
+        <p>
+          Passionné par la création d'expériences web modernes et performantes.
+          Je transforme des idées en applications web élégantes, avec une attention
+          particulière au détail et à l'expérience utilisateur.
+        </p>
+        <div class="cta-row">
+          <a href="/projets" class="btn btn-primary">Voir mes projets</a>
+          <a href="/contact" class="btn btn-outline">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <!--
+          Pour ajouter votre photo, remplacez le bloc photo-placeholder par :
+          <img src="votre-photo.jpg" alt="Photo de profil" />
+        -->
+         <div class="photo-placeholder">
+          <img src="WhatsApp Image 2026-02-19 at 10.54.30.jpeg" alt="Photo de profil" />
+          <span>Votre photo ici</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <%- include('composant/footer') %>
+
+  <script>
+    // Charge la nav et le footer depuis leurs fichiers dédiés (chemins absolus pour éviter les problèmes de route)
+    fetch('/composant/nav.ejs').then(r => r.text()).then(h => document.getElementById('nav-placeholder').innerHTML = h);
+    fetch('/composant/footer.ejs').then(r => r.text()).then(h => document.getElementById('footer-placeholder').innerHTML = h);
+  </script>
+</body>
+</html>

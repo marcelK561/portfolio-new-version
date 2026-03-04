@@ -1,0 +1,101 @@
+<!-- footer.ejs — Pied de page commun -->
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <p class="footer-logo">&lt;Développeur /&gt;</p>
+      <p class="footer-sub">Marcel KAMDEM· Développeur Web Junior</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Navigation rapide</h4>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/apropos">À propos</a></li>
+        <li><a href="/projets">Projets</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <div class="footer-contact-list">
+        <span><p class="contact-value"> <a href="tel:+237672472493">Contactez-nous</a></p></span>        
+        <span><a href="mailto:marcelteuguia@gmail.com">marcelteuguia@gmail.com</a></span>
+        <span><a href="https://www.linkedin.com/in/marcel-marcel-kamdem-9275a7392" target="_blank">LinkedIn</a></span>
+        <span><a href="https://github.com/marcelK561" target="_blank">GitHub</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Marcel KAMDEM. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<style>
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3.5rem 5% 2rem;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.footer-sub { color: var(--muted); font-size: 0.85rem; }
+
+.footer-links h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+.footer-contact-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-contact-list span { font-size: 0.9rem; color: var(--muted); }
+.footer-contact-list a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.footer-contact-list a:hover { color: var(--accent); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom p { color: var(--muted); font-size: 0.8rem; }
+
+@media (max-width: 650px) {
+  .footer-top { flex-direction: column; gap: 2rem; }
+}
+</style>

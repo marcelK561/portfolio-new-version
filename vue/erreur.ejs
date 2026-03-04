@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page introuvable</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main style="padding-top:120px;text-align:center;">
+    <h1>404 – Oups&nbsp;!</h1>
+    <p><%= noms || 'La page demandée est introuvable.' %></p>
+    <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script>
+    fetch('/composant/nav.ejs').then(r => r.text()).then(h => document.getElementById('nav-placeholder').innerHTML = h);
+    fetch('/composant/footer.ejs').then(r => r.text()).then(h => document.getElementById('footer-placeholder').innerHTML = h);
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Portfolio</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <style>
+    #contact {
+      background: var(--surface);
+      min-height: 100vh;
+      padding-top: 120px;
+    }
+
+    .contact-inner { max-width: 620px; }
+
+    .contact-inner h2 { margin-bottom: 0.5rem; }
+
+    .contact-intro {
+      color: var(--muted);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ── ITEMS ── */
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color .25s, transform .2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .contact-icon {
+      width: 46px; height: 46px;
+      background: rgba(108,99,255,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ── CV BLOCK ── */
+    .cv-block {
+      margin-top: 2.5rem;
+      padding: 2rem 2rem;
+      background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(255,101,132,0.06));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .cv-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .cv-block p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .cv-note {
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .cv-note strong { color: var(--text); }
+
+    /* Section dispo */
+    .disponibilite {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      background: rgba(72, 199, 116, 0.1);
+      border: 1px solid rgba(72, 199, 116, 0.3);
+      font-size: 0.8rem;
+      color: #48c774;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      background: #48c774;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- NAV -->
+  <%- include('composant/nav') %>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-tag">Parlons ensemble</p>
+    <div class="contact-inner">
+      <h2>Contact</h2>
+
+      <div class="disponibilite">
+        <span class="dot"></span>
+        Disponible pour de nouvelles opportunités
+      </div>
+
+      <p class="contact-intro">
+        Que vous ayez un projet, une opportunité, ou simplement envie d'échanger,
+        n'hésitez pas à me contacter. Je réponds généralement sous 24h.
+      </p>
+
+      <div class="contact-items">
+
+        <!-- Téléphone -->
+        <a class="contact-item" href="tel: + 237 672472493">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-label">Téléphone</p>
+            <p class="contact-value">+ 237 672472493</p>
+          </div>
+        </a>
+
+        <!-- Email -->
+        <a class="contact-item" href="mailto:marcelteuguia@gmail.com">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">marcelteuguia@gmail.com</p>
+          </div>
+        </a>
+
+        <!-- LinkedIn -->
+        <a class="contact-item" href="https://www.linkedin.com/in/marcel-marcel-kamdem-9275a7392" target="_blank">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-label">LinkedIn</p>
+            <p class="contact-value">Marcel Kamdem</p>
+          </div>
+        </a>
+
+        <!-- GitHub -->
+        <a class="contact-item" href="https://github.com/marcelK561" target="_blank">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-label">GitHub</p>
+            <p class="contact-value">marcelK561</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- ── CV BLOCK ── -->
+      <div class="cv-block">
+        <h3>Télécharger mon CV</h3>
+        <p>
+          Retrouvez l'ensemble de mon parcours, mes compétences techniques et
+          mes expériences dans mon CV au format PDF.
+        </p>
+        <a href="/cv-marcel.pdf" download="CV-Marcel-Kamdem.pdf" class="btn btn-primary">
+          &nbsp;Télécharger mon CV (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <%- include('composant/footer') %>
+
+  <script>
+    fetch('nav.html').then(r => r.text()).then(h => document.getElementById('nav-placeholder').innerHTML = h);
+    fetch('footer.html').then(r => r.text()).then(h => document.getElementById('footer-placeholder').innerHTML = h);
+  </script>
+</body>
+</html>

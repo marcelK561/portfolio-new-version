@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>À propos – Portfolio</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <style>
+    #apropos {
+      background: var(--surface);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apropos-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .apropos-inner h2 { margin-bottom: 2rem; }
+
+    .apropos-inner p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .apropos-inner p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 2.5rem auto;
+    }
+
+    .skills-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+    }
+
+    .skill-chip {
+      padding: 0.4rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(108,99,255,0.07);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background .2s, border-color .2s;
+    }
+
+    .skill-chip:hover {
+      background: rgba(108,99,255,0.18);
+      border-color: var(--accent);
+    }
+
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .info-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1rem;
+    }
+
+    .info-card .number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .info-card .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 650px) {
+      .info-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <%- include('composant/nav') %>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="apropos-inner">
+      <p class="section-tag">À propos de moi</p>
+      <h2>Qui suis-je ?</h2>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <span class="number">1+</span>
+          <span class="label">An d'expérience</span>
+        </div>
+        <div class="info-card">
+          <span class="number">6+</span>
+          <span class="label">Projets réalisés</span>
+        </div>
+        <div class="info-card">
+          <span class="number">∞</span>
+          <span class="label">Envie d'apprendre</span>
+        </div>
+      </div>
+
+      <p>
+        Développeur web junior, passionné par la conception et le développement de projets web. Autonome et,
+        rigoureux, j’apprécie particulièrement le travail en équipe et la collaboration autour de solutions
+        techniques efficaces. Je m’intéresse à l’amélioration continue de mes compétences en backend (PHP,
+        Node.js) et à la mise en place d’environnements de développement modernes sous Linux.
+      </p>
+
+      <p>
+        Je m'efforce de produire un <strong>code propre, lisible et maintenable</strong>. Mon objectif est de contribuer à des
+        projets concrets tout en continuant à monter en compétences.
+      </p>
+
+      <p>
+        Actuellement à la recherche d'une <strong>opportunité professionnelle</strong> (CDI, CDD, alternance ou stage),
+        je suis motivé, disponible et prêt à m'investir pleinement dans un environnement stimulant.
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="skills-title">Mes technologies</p>
+      <div class="skills-row">
+        <span class="skill-chip">HTML / CSS</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">Node.js</span>
+        <span class="skill-chip">Express</span>
+        <span class="skill-chip">SQL</span>
+        <span class="skill-chip">Responsive Design</span>
+        <span class="skill-chip">Figma</span>
+        <span class="skill-chip">VS Code</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <%- include('composant/footer') %>
+
+  <script>
+    fetch('/composant/nav.ejs').then(r => r.text()).then(h => document.getElementById('nav-placeholder').innerHTML = h);
+    fetch('/composant/footer.ejs').then(r => r.text()).then(h => document.getElementById('footer-placeholder').innerHTML = h);
+  </script>
+</body>
+</html>

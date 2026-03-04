@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projets – Portfolio</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <style>
+    #projets { padding-top: 120px; }
+    #projets > .section-tag { display: block; }
+    #projets > h2 { margin-bottom: 3rem; }
+
+    .projets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .projet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .projet-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border-color: var(--accent);
+    }
+
+    .projet-img {
+      height: 180px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .projet-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .projet-card:hover .projet-img img { transform: scale(1.05); }
+
+    .projet-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--surface2), #1a1a2e);
+    }
+
+    .projet-body {
+      padding: 1.4rem 1.4rem 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .projet-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .projet-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .projet-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(108,99,255,0.1);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      font-family: 'Syne', sans-serif;
+    }
+
+    .projet-btn {
+      margin-top: 1.2rem;
+      align-self: flex-start;
+      padding: 0.5rem 1.3rem;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 4px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all .25s;
+    }
+
+    .projet-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 540px; width: 92%;
+      padding: 2.5rem;
+      position: relative;
+      animation: modalIn .3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(.95) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .modal h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .modal p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.4rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background .2s;
+    }
+    .modal-link:hover { background: #8b84ff; }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.2rem;
+      background: none; border: none;
+      color: var(--muted); font-size: 1.5rem;
+      cursor: pointer; transition: color .2s;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    @media (max-width: 900px) { .projets-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 650px) { .projets-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <%- include('composant/nav') %>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <p class="section-tag">Mes réalisations</p>
+    <h2>Projets</h2>
+
+    <div class="projets-grid">
+
+      <!-- Carte 1 -->
+      <a class="projet-card" href="#" target="_blank">
+        <div class="projet-img"><div class="projet-img-placeholder">🛒</div></div>
+        <div class="projet-body">
+          <h3>E-Commerce App</h3>
+          <p>Application de vente en ligne avec panier dynamique, authentification et paiement intégré.</p>
+          <div class="projet-tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Stripe</span>
+          </div>
+          <button class="projet-btn" onclick="openModal(event,'🛒','E-Commerce App','Application complète de vente en ligne développée avec React et Node.js. Fonctionnalités : catalogue produits, panier dynamique, authentification JWT, intégration Stripe. Déployée sur Vercel.','#')">Savoir plus</button>
+        </div>
+      </a>
+
+      <!-- Carte 2 -->
+      <a class="projet-card" href="#" target="_blank">
+        <div class="projet-img"><div class="projet-img-placeholder">📋</div></div>
+        <div class="projet-body">
+          <h3>Task Manager</h3>
+          <p>Application de gestion de tâches avec drag-and-drop, filtres et notifications en temps réel.</p>
+          <div class="projet-tags">
+            <span class="tag">React</span>
+            <span class="tag">Redux</span>
+            <span class="tag">Firebase</span>
+          </div>
+          <button class="projet-btn" onclick="openModal(event,'📋','Task Manager','Outil de gestion de tâches inspiré de Trello. Développé en React avec Redux pour la gestion d\'état. Fonctionnalités : glisser-déposer, priorités, dates d\'échéance et notifications.','#')">Savoir plus</button>
+        </div>
+      </a>
+
+      <!-- Carte 3 -->
+      <a class="projet-card" href="#" target="_blank">
+        <div class="projet-img"><div class="projet-img-placeholder">🌦️</div></div>
+        <div class="projet-body">
+          <h3>Weather App</h3>
+          <p>Application météo responsive utilisant l'API OpenWeather avec géolocalisation automatique.</p>
+          <div class="projet-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">API REST</span>
+            <span class="tag">CSS</span>
+          </div>
+          <button class="projet-btn" onclick="openModal(event,'🌦️','Weather App','Application météo utilisant l\'API OpenWeatherMap. Affiche les prévisions sur 7 jours avec géolocalisation automatique. Interface responsive et animations fluides. Score Lighthouse 95/100.','#')">Savoir plus</button>
+        </div>
+      </a>
+
+      <!-- Carte 4 -->
+      <a class="projet-card" href="#" target="_blank">
+        <div class="projet-img"><div class="projet-img-placeholder">💬</div></div>
+        <div class="projet-body">
+          <h3>Chat en Temps Réel</h3>
+          <p>Application de messagerie instantanée avec WebSockets, rooms et historique des messages.</p>
+          <div class="projet-tags">
+            <span class="tag">Socket.io</span>
+            <span class="tag">Express</span>
+            <span class="tag">MongoDB</span>
+          </div>
+          <button class="projet-btn" onclick="openModal(event,'💬','Chat en Temps Réel','Messagerie instantanée développée avec Socket.io et Express. Supporte plusieurs rooms, l\'historique des messages persistant et les indicateurs de frappe. Interface inspirée de Slack.','#')">Savoir plus</button>
+        </div>
+      </a>
+
+      <!-- Carte 5 -->
+      <a class="projet-card" href="#" target="_blank">
+        <div class="projet-img"><div class="projet-img-placeholder">📊</div></div>
+        <div class="projet-body">
+          <h3>Dashboard Analytics</h3>
+          <p>Tableau de bord interactif de visualisation de données avec graphiques dynamiques.</p>
+          <div class="projet-tags">
+            <span class="tag">React</span>
+            <span class="tag">Chart.js</span>
+            <span class="tag">REST API</span>
+          </div>
+          <button class="projet-btn" onclick="openModal(event,'📊','Dashboard Analytics','Dashboard de visualisation développé avec React et Chart.js. Présente des données en temps réel via des graphiques interactifs : barres, courbes, camemberts. Données mockées via JSON Server.','#')">Savoir plus</button>
+        </div>
+      </a>
+
+      <!-- Carte 6 -->
+      <a class="projet-card" href="#" target="_blank">
+        <div class="projet-img"><div class="projet-img-placeholder">🎨</div></div>
+        <div class="projet-body">
+          <h3>Portfolio Design</h3>
+          <p>Site portfolio créatif pour un client avec animations CSS avancées et CMS intégré.</p>
+          <div class="projet-tags">
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Animations</span>
+          </div>
+          <button class="projet-btn" onclick="openModal(event,'🎨','Portfolio Design','Portfolio créatif développé en HTML/CSS/JS pur avec animations avancées. Intègre un système de gestion de contenu léger. Score Lighthouse 98/100 en performance.','#')">Savoir plus</button>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <%- include('composant/footer') %>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modalBox">
+      <button class="modal-close" onclick="closeModalDirect()">×</button>
+      <span class="modal-emoji" id="modalEmoji"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <a id="modalLink" href="#" target="_blank" class="modal-link">Voir le projet ↗</a>
+    </div>
+  </div>
+
+  <script>
+    fetch('/composant/nav.ejs').then(r => r.text()).then(h => document.getElementById('nav-placeholder').innerHTML = h);
+    fetch('/composant/footer.ejs').then(r => r.text()).then(h => document.getElementById('footer-placeholder').innerHTML = h);
+
+    function openModal(e, emoji, title, desc, link) {
+      e.preventDefault(); e.stopPropagation();
+      document.getElementById('modalEmoji').textContent = emoji;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalLink').href = link;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+    }
+
+    function closeModalDirect() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+  </script>
+</body>
+</html>
