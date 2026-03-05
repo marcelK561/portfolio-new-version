@@ -2,7 +2,7 @@ const QRCode = require('qrcode');
 const path = require('path');
 
 // URL locale pour tester
-const cvUrl = 'http://localhost:3001/cv-marcel.pdf';
+const cvUrl = 'http://localhost:3001/cv-marcel.pdf'; // Remplacez par l'URL de votre CV en ligne des que je l'aurai mis en ligne
 
 QRCode.toFile(
   path.join(__dirname, 'public', 'qr-cv.png'),
