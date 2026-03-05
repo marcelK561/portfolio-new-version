@@ -3,7 +3,7 @@ const path = require('path');
 const app = express();
 const port = 3001;
 
-// moteur de templates
+// moteur d'afficharge
 app.set('view engine', 'ejs');
 app.set('views', 'vue');
 
@@ -37,4 +37,7 @@ app.use((req, res) => {
 
 app.listen(port, () => {
   console.log(`serveur actif port ${port}`);
+});
+app.listen(port, () => {
+  console.log(`votre application est disponible sur le port ${port}`);
 });
