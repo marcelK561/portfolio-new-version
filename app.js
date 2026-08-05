@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
 const app = express();
-const port = 3001;
+const port = process.env.PORT || 3000;
 
 // moteur d'afficharge
 app.set('view engine', 'ejs');
@@ -35,9 +35,6 @@ app.use((req, res) => {
   res.status(404).render('erreur', { noms });
 });
 
-app.listen(port, () => {
-  console.log(`serveur actif port ${port}`);
-});
 app.listen(port, () => {
   console.log(`votre application est disponible sur le port ${port}`);
 });
